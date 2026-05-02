@@ -27,6 +27,7 @@ export default function Portfolio() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing, setTyping] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -62,7 +63,10 @@ export default function Portfolio() {
     return () => clearTimeout(t);
   }, [displayed, typing, roleIdx]);
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
+  };
 
   return (
     <>
@@ -74,13 +78,24 @@ export default function Portfolio() {
         ::-webkit-scrollbar { width: 3px; }
         ::-webkit-scrollbar-track { background: #07070f; }
         ::-webkit-scrollbar-thumb { background: #7C3AED; border-radius: 2px; }
+
         .nav-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0.03em; color: #7070a0; cursor: pointer; padding: 6px 14px; border-radius: 8px; border: none; background: none; transition: all 0.2s; text-transform: capitalize; }
         .nav-btn:hover { color: #EDEDFF; background: rgba(139,92,246,0.1); }
         .nav-btn.on { color: #A78BFA; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
+        .hamburger span { width: 22px; height: 2px; background: #EDEDFF; border-radius: 2px; transition: all 0.3s; display: block; }
+
+        .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(7,7,15,0.97); z-index: 190; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+        .mobile-menu.open { display: flex; }
+        .mobile-nav-btn { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: #7070a0; background: none; border: none; cursor: pointer; padding: 12px 24px; text-transform: capitalize; transition: color 0.2s; }
+        .mobile-nav-btn:hover, .mobile-nav-btn.on { color: #A78BFA; }
+        .close-btn { position: absolute; top: 20px; right: 24px; background: none; border: none; color: #7070a0; font-size: 28px; cursor: pointer; }
+
         .section { padding: 110px 0; }
         .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
         .label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C3AED; margin-bottom: 10px; font-family: 'DM Sans', sans-serif; }
-        .heading { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; color: #EDEDFF; line-height: 1.2; margin-bottom: 52px; }
+        .heading { font-family: 'Syne', sans-serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 700; color: #EDEDFF; line-height: 1.2; margin-bottom: 52px; }
         .grad { background: linear-gradient(130deg, #C4B5FD 0%, #8B5CF6 55%, #6D28D9 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .card { background: #111120; border: 1px solid rgba(124,58,237,0.14); border-radius: 18px; padding: 28px 32px; transition: border-color 0.3s, transform 0.3s; }
         .card:hover { border-color: rgba(139,92,246,0.38); transform: translateY(-3px); }
@@ -101,55 +116,86 @@ export default function Portfolio() {
         .tl-line { position: absolute; left: 0; top: 18px; bottom: 0; width: 1px; background: linear-gradient(to bottom, rgba(139,92,246,0.5), transparent); }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
         .fu { animation: fadeUp 0.55s ease both; }
-        .d1 { animation-delay: 0.1s; }
-        .d2 { animation-delay: 0.22s; }
-        .d3 { animation-delay: 0.34s; }
-        .d4 { animation-delay: 0.46s; }
+        .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.22s; } .d3 { animation-delay: 0.34s; } .d4 { animation-delay: 0.46s; }
+
+        .about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stat-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .nav-desktop { display: flex; gap: 2px; }
+
+        @media (max-width: 768px) {
+          .section { padding: 80px 0; }
+          .nav-desktop { display: none; }
+          .hamburger { display: flex; }
+          .about-grid { grid-template-columns: 1fr; gap: 32px; }
+          .about-grid > div:first-child { display: flex; justify-content: center; }
+          .skills-grid { grid-template-columns: 1fr; gap: 24px; }
+          .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+          .stat-cards-grid { grid-template-columns: 1fr; gap: 12px; }
+          .card { padding: 20px; }
+          .hero-btns { flex-direction: column; }
+          .hero-btns .btn-p, .hero-btns .btn-s { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+          .stats-grid { grid-template-columns: 1fr; }
+        }
       `}</style>
 
-      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 40px", background: scrolled ? "rgba(7,7,15,0.88)" : "transparent", backdropFilter: scrolled ? "blur(18px)" : "none", borderBottom: scrolled ? "1px solid rgba(109,40,217,0.12)" : "none", transition: "all 0.3s" }}>
+      {/* ── NAVBAR ── */}
+      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", background: scrolled ? "rgba(7,7,15,0.88)" : "transparent", backdropFilter: scrolled ? "blur(18px)" : "none", borderBottom: scrolled ? "1px solid rgba(109,40,217,0.12)" : "none", transition: "all 0.3s" }}>
         <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 19, color: "#EDEDFF" }}>
           <span className="grad">S</span>hrinath<span className="grad">.</span>
         </div>
-        <div style={{ display: "flex", gap: 2 }}>
+        <div className="nav-desktop">
           {NAV.map(s => (
             <button key={s} className={`nav-btn ${active === s ? "on" : ""}`} onClick={() => scrollTo(s)}>{s}</button>
           ))}
         </div>
+        <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+          <span /><span /><span />
+        </button>
       </nav>
 
+      {/* ── MOBILE MENU ── */}
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+        <button className="close-btn" onClick={() => setMenuOpen(false)}>✕</button>
+        {NAV.map(s => (
+          <button key={s} className={`mobile-nav-btn ${active === s ? "on" : ""}`} onClick={() => scrollTo(s)}>{s}</button>
+        ))}
+      </div>
+
+      {/* ── HERO ── */}
       <section id="home" className="section" style={{ minHeight: "100vh", display: "flex", alignItems: "center", position: "relative", overflow: "hidden" }}>
         <div className="glow" style={{ width: 700, height: 700, top: -200, right: -250 }} />
         <div className="glow" style={{ width: 400, height: 400, bottom: -100, left: -80, opacity: 0.5 }} />
         <div className="container">
           <p className="label fu">Open to Backend & Full Stack SWE roles</p>
-          <h1 className="fu d1" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "clamp(46px, 7.5vw, 84px)", lineHeight: 1.04, marginBottom: 18, color: "#EDEDFF" }}>
+          <h1 className="fu d1" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "clamp(38px, 7.5vw, 84px)", lineHeight: 1.04, marginBottom: 18, color: "#EDEDFF" }}>
             Hi, I'm<br /><span className="grad">Shrinath S</span>
           </h1>
-          <div className="fu d2" style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(18px, 2.8vw, 28px)", color: "#5a5a7a", marginBottom: 22, minHeight: 40 }}>
+          <div className="fu d2" style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(16px, 2.8vw, 28px)", color: "#5a5a7a", marginBottom: 22, minHeight: 36 }}>
             <span style={{ color: "#A78BFA" }}>{displayed}</span><span className="cursor" />
           </div>
-          <p className="fu d3" style={{ fontSize: 16, color: "#7070a0", maxWidth: 500, marginBottom: 40, lineHeight: 1.8 }}>
+          <p className="fu d3" style={{ fontSize: 15, color: "#7070a0", maxWidth: 500, marginBottom: 40, lineHeight: 1.8 }}>
             Full Stack Developer with 3+ years building fault-tolerant, multi-tenant enterprise SaaS at Zoho — serving&nbsp;<strong style={{ color: "#C4B5FD" }}>100,000+ customers</strong> across 90+ countries.
           </p>
-          <div className="fu d4" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          <div className="fu d4 hero-btns" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <button className="btn-p" onClick={() => scrollTo("projects")}>View Work</button>
             <button className="btn-s" onClick={() => scrollTo("contact")}>Get In Touch</button>
           </div>
         </div>
       </section>
 
+      {/* ── ABOUT ── */}
       <section id="about" className="section" style={{ background: "rgba(11,11,22,0.7)" }}>
         <div className="container">
           <p className="label">About Me</p>
           <h2 className="heading">Building systems that scale.</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: 56, alignItems: "start" }}>
+          <div className="about-grid">
             <div>
-              <img
-                src="/photo.jpg"
-                alt="Shrinath S"
-                style={{ width: 200, height: 200, objectFit: "cover", objectPosition: "center top", borderRadius: 20, border: "1.5px solid rgba(139,92,246,0.3)", marginBottom: 12, display: "block" }}
-              />
+              <img src="/photo.jpg" alt="Shrinath S" style={{ width: 200, height: 200, objectFit: "cover", objectPosition: "center top", borderRadius: 20, border: "1.5px solid rgba(139,92,246,0.3)", display: "block" }} />
             </div>
             <div>
               <p style={{ color: "#C0C0D8", fontSize: 15, lineHeight: 1.85, marginBottom: 18 }}>
@@ -158,7 +204,7 @@ export default function Portfolio() {
               <p style={{ color: "#7070a0", fontSize: 14, lineHeight: 1.85, marginBottom: 34 }}>
                 I specialise in backend systems, REST API design, RBAC, and security-first engineering. Outside work, I've solved 1,000+ DSA problems and actively mentor junior engineers on system design and algorithms. Actively targeting Backend and Full Stack SWE roles at FAANG and top-tier tech companies.
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+              <div className="stats-grid">
                 {[["100K+", "Customers Served"], ["1,200+", "Incidents Resolved"], ["94%", "QA Time Saved"]].map(([n, l]) => (
                   <div key={l} className="stat">
                     <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 22, fontWeight: 700, color: "#A78BFA", marginBottom: 4 }}>{n}</div>
@@ -171,6 +217,7 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── EXPERIENCE ── */}
       <section id="experience" className="section">
         <div className="container">
           <p className="label">Work History</p>
@@ -191,7 +238,7 @@ export default function Portfolio() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {bullets.map((b, i) => (
-                  <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+                  <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                     <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#7C3AED", flexShrink: 0, marginTop: 9 }} />
                     <p style={{ fontSize: 13.5, color: "#9090B4", lineHeight: 1.75 }}>{b}</p>
                   </div>
@@ -207,6 +254,7 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── PROJECTS ── */}
       <section id="projects" className="section" style={{ background: "rgba(11,11,22,0.7)" }}>
         <div className="container">
           <p className="label">Work</p>
@@ -245,11 +293,12 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── SKILLS ── */}
       <section id="skills" className="section">
         <div className="container">
           <p className="label">Expertise</p>
           <h2 className="heading">My technical stack.</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "28px 48px" }}>
+          <div className="skills-grid">
             {Object.entries(skills).map(([group, items]) => (
               <div key={group}>
                 <div className="grp-title">{group}</div>
@@ -260,11 +309,12 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── STATS ── */}
       <section id="stats" className="section" style={{ background: "rgba(11,11,22,0.7)" }}>
         <div className="container">
           <p className="label">Coding Activity</p>
           <h2 className="heading">1,000+ problems and counting.</h2>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 28 }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
             <div style={{ width: "100%", maxWidth: 680, borderRadius: 18, overflow: "hidden", border: "1px solid rgba(124,58,237,0.18)", background: "#111120" }}>
               <img
                 src="https://leetcard.jacoblin.com/shrinath04?theme=dark&font=DM_Sans&ext=heatmap&border=0&radius=0&width=680&backgroundColor=111120&textColor=EDEDFF&primaryColor=8B5CF6&secondaryColor=4C1D95"
@@ -278,7 +328,7 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
+          <div className="stat-cards-grid">
             {[
               { n: "1,000+", label: "Problems Solved", sub: "LeetCode · GFG · HackerRank", color: "#A78BFA", links: [{ label: "LeetCode", href: "https://leetcode.com/shrinath04" }, { label: "GFG", href: "https://www.geeksforgeeks.org/profile/shrinathsrinivasan" }] },
               { n: "Top 10", label: "University Rank", sub: "190+ students · Anna University IT", color: "#7C3AED", links: [] },
@@ -303,6 +353,7 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── CONTACT ── */}
       <section id="contact" className="section" style={{ background: "rgba(11,11,22,0.7)" }}>
         <div className="container" style={{ maxWidth: 600 }}>
           <p className="label">Contact</p>
@@ -330,7 +381,8 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <footer style={{ padding: "28px 40px", borderTop: "1px solid rgba(109,40,217,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+      {/* ── FOOTER ── */}
+      <footer style={{ padding: "28px 24px", borderTop: "1px solid rgba(109,40,217,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
         <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 16, color: "#EDEDFF" }}>
           <span className="grad">S</span>hrinath<span className="grad">.</span>
         </div>
